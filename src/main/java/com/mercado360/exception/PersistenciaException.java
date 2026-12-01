@@ -1,12 +1,13 @@
 package com.mercado360.exception;
 
-public class PersistenciaException extends Exception {
+/**
+ * Lançada pelo DAO quando ocorre erro de banco.
+ * O DAO captura SQLException e relança como esta, assim service e controller
+ * nunca precisam importar java.sql.
+ */
+public class PersistenciaException extends Mercado360Exception {
 
-    public PersistenciaException(String message) {
-        super(message);
-    }
-
-    public PersistenciaException(String message, Throwable cause) {
-        super(message, cause);
+    public PersistenciaException(String mensagem, Throwable causa) {
+        super(mensagem, causa);
     }
 }
