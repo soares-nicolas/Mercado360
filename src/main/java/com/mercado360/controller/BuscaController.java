@@ -69,6 +69,9 @@ public class BuscaController {
     @FXML
     private void initialize() {
 
+        // Ajusta automaticamente a largura das colunas ao espaco disponivel.
+        tabelaResultados.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
+
         // Coluna do nome do produto.
         colunaProduto.setCellValueFactory(dados ->
                 new ReadOnlyStringWrapper(
@@ -148,6 +151,13 @@ public class BuscaController {
                     "Erro ao carregar categorias: " + e.getMessage()
             );
         }
+    }
+
+    // Exibe todos os produtos ao entrar na nova tela; busca antiga mantida.
+    public void mostrarTodos() {
+        campoPesquisa.clear();
+        filtroCategoria.getSelectionModel().selectFirst();
+        pesquisar();
     }
 
     // PESQUISAR PRODUTOS

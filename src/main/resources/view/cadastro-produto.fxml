@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.SVGPath?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.mercado360.controller.CadastroProdutoController"
+            styleClass="page-view">
+  <top>
+    <HBox alignment="CENTER_LEFT" spacing="16" styleClass="page-top-heading">
+      <Region minWidth="6" maxWidth="6" minHeight="49" maxHeight="49" styleClass="heading-accent"/>
+      <VBox spacing="4">
+        <Label fx:id="tituloFormulario" text="Cadastrar novo produto" styleClass="page-heading"/>
+        <Label fx:id="descricaoFormulario" text="Adicione um produto ao catálogo do Mercado360." styleClass="page-description"/>
+      </VBox>
+    </HBox>
+  </top>
+  <center>
+    <VBox spacing="12" styleClass="form-card">
+      <padding><Insets top="22" right="28" bottom="18" left="28"/></padding>
+      <HBox alignment="CENTER_LEFT" spacing="16">
+        <StackPane minWidth="54" maxWidth="54" minHeight="54" maxHeight="54" styleClass="form-icon-box">
+          <SVGPath styleClass="form-icon-svg" content="M3 7l9-4 9 4v10l-9 4-9-4z M3 7l9 4 9-4 M12 11v10"/>
+        </StackPane>
+        <VBox spacing="5" HBox.hgrow="ALWAYS">
+          <Label text="Informações do produto" styleClass="form-card-heading"/>
+          <Label text="Preencha os campos para cadastrar no sistema." styleClass="form-card-description"/>
+        </VBox>
+        <Label fx:id="rotuloModo" text="Cadastro de produto" styleClass="form-mode-badge"/>
+      </HBox>
+      <Region minHeight="1" maxHeight="1" styleClass="form-divider"/>
+      <ScrollPane fitToWidth="true" hbarPolicy="NEVER" VBox.vgrow="ALWAYS" styleClass="form-scroll" vbarPolicy="AS_NEEDED">
+        <content>
+          <VBox spacing="15" styleClass="form-fields">
+            <padding><Insets top="4" right="4" bottom="4" left="4"/></padding>
+            <VBox spacing="8">
+              <Label text="Nome do produto *" styleClass="field-label"/>
+              <TextField fx:id="campoNome" promptText="Ex.: Açaí, Banana, Arroz..." styleClass="form-input"/>
+            </VBox>
+            <HBox spacing="19" alignment="CENTER_LEFT">
+              <VBox spacing="8" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                <Label text="Categoria *" styleClass="field-label"/>
+                <ComboBox fx:id="campoCategoria" editable="true" maxWidth="Infinity" promptText="Selecione a categoria" styleClass="form-input"/>
+              </VBox>
+              <VBox spacing="8" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                <Label text="Preço do produto (R$) *" styleClass="field-label"/>
+                <TextField fx:id="campoPreco" promptText="0,00" styleClass="form-input"/>
+              </VBox>
+            </HBox>
+            <VBox spacing="8">
+              <Label text="Banca responsável *" styleClass="field-label"/>
+              <ComboBox fx:id="campoBanca" maxWidth="Infinity" promptText="Selecione a banca onde o produto será encontrado" styleClass="form-input"/>
+            </VBox>
+            <Label fx:id="mensagemFormulario" text="" wrapText="true" styleClass="form-validation"/>
+          </VBox>
+        </content>
+      </ScrollPane>
+      <Region minHeight="1" maxHeight="1" styleClass="form-divider"/>
+      <HBox alignment="CENTER_LEFT" spacing="14" styleClass="form-actions">
+        <Label text="O produto ficará disponível na pesquisa após salvar." styleClass="form-hint" wrapText="true" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+        <Button text="Cancelar" onAction="#cancelar" styleClass="secondary-action"/>
+        <Button fx:id="botaoSalvar" text="Salvar produto" onAction="#salvar" styleClass="primary-action"/>
+      </HBox>
+    </VBox>
+  </center>
+</BorderPane>

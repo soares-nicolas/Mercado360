@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.SVGPath?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.mercado360.controller.LayoutController"
+            prefWidth="1510" prefHeight="870" stylesheets="@../css/estilo-crud.css"
+            styleClass="main-shell">
+  <left>
+    <VBox prefWidth="280" minWidth="245" maxWidth="280" spacing="12" styleClass="sidebar">
+      <padding><Insets top="26" right="16" bottom="24" left="16"/></padding>
+      <VBox alignment="CENTER" spacing="10" styleClass="sidebar-brand">
+        <ImageView fitWidth="126" fitHeight="126" preserveRatio="true">
+          <image><Image url="@../images/logo_mercado360.png"/></image>
+        </ImageView>
+        <Label text="Mercado360" styleClass="sidebar-brand-title"/>
+        <Label text="Mercado Central de Teresina" styleClass="sidebar-brand-subtitle"/>
+      </VBox>
+      <Region minHeight="1" maxHeight="1" styleClass="sidebar-separator"/>
+      <Label text="NAVEGAÇÃO" styleClass="nav-caption"/>
+      <Button fx:id="botaoPesquisa" text="Pesquisar produtos" onAction="#irParaPesquisa" maxWidth="Infinity" styleClass="nav-button">
+        <graphic><SVGPath styleClass="nav-icon" content="M21 21l-4.4-4.4 M19 11a8 8 0 1 1-16 0a8 8 0 0 1 16 0"/></graphic>
+      </Button>
+      <Button fx:id="botaoCadastro" text="Cadastrar produto" onAction="#irParaCadastro" maxWidth="Infinity" styleClass="nav-button">
+        <graphic><SVGPath styleClass="nav-icon" content="M12 5v14 M5 12h14"/></graphic>
+      </Button>
+      <Button fx:id="botaoGerenciar" text="Gerenciar produtos" onAction="#irParaGerenciamento" maxWidth="Infinity" styleClass="nav-button">
+        <graphic><SVGPath styleClass="nav-icon" content="M9 6h12 M9 12h12 M9 18h12 M4 6h.01 M4 12h.01 M4 18h.01"/></graphic>
+      </Button>
+      <Region VBox.vgrow="ALWAYS"/>
+      <!-- Sem rodapé de demonstração ou barra decorativa solta. -->
+    </VBox>
+  </left>
+  <center>
+    <VBox spacing="0" styleClass="work-area">
+      <HBox minHeight="148" prefHeight="148" maxHeight="148" alignment="CENTER_LEFT" styleClass="hero">
+        <HBox spacing="20" alignment="CENTER_LEFT" HBox.hgrow="ALWAYS">
+          <padding><Insets top="0" left="32" right="8" bottom="0"/></padding>
+          <Region minWidth="6" maxWidth="6" minHeight="72" maxHeight="72" styleClass="hero-accent"/>
+          <VBox alignment="CENTER_LEFT" spacing="9">
+            <Label text="Mercado360" styleClass="hero-title"/>
+            <Label text="Seu guia de compras no Mercado Central de Teresina" styleClass="hero-subtitle"/>
+          </VBox>
+        </HBox>
+        <StackPane minWidth="350" prefWidth="405" maxWidth="405" minHeight="148" maxHeight="148" styleClass="hero-photo-wrap">
+          <ImageView fitWidth="405" fitHeight="148" preserveRatio="false">
+            <image><Image url="@../images/mercado_cabecalho.jpg"/></image>
+          </ImageView>
+          <SVGPath StackPane.alignment="CENTER_LEFT" styleClass="hero-photo-wedge" content="M0 0 L94 0 L0 148 Z"/>
+          <SVGPath StackPane.alignment="CENTER_LEFT" styleClass="hero-photo-chevron" content="M94 0 L108 0 L14 148 L0 148 Z"/>
+        </StackPane>
+      </HBox>
+      <HBox spacing="17" styleClass="statistics-row">
+        <padding><Insets top="23" right="28" bottom="7" left="28"/></padding>
+        <HBox spacing="16" alignment="CENTER_LEFT" styleClass="stat-card" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+          <StackPane minWidth="58" prefWidth="58" maxWidth="58" minHeight="58" prefHeight="58" maxHeight="58" styleClass="stat-icon-wrap">
+            <SVGPath styleClass="stat-svg" content="M3 3h2l2.5 11h11L21 6H6 M9 20a1 1 0 1 0 2 0a1 1 0 1 0-2 0 M17 20a1 1 0 1 0 2 0a1 1 0 1 0-2 0"/>
+          </StackPane>
+          <VBox spacing="4">
+            <Label text="PRODUTOS" styleClass="stat-label"/>
+            <Label fx:id="totalProdutos" text="—" styleClass="stat-value"/>
+          </VBox>
+        </HBox>
+        <HBox spacing="16" alignment="CENTER_LEFT" styleClass="stat-card" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+          <StackPane minWidth="58" prefWidth="58" maxWidth="58" minHeight="58" prefHeight="58" maxHeight="58" styleClass="stat-icon-wrap">
+            <SVGPath styleClass="stat-svg" content="M3 10h18 M4 10l2-6h12l2 6 M5 10v10h14V10 M9 20v-7h6v7"/>
+          </StackPane>
+          <VBox spacing="4">
+            <Label text="BANCAS" styleClass="stat-label"/>
+            <Label fx:id="totalBancas" text="—" styleClass="stat-value"/>
+          </VBox>
+        </HBox>
+        <HBox spacing="16" alignment="CENTER_LEFT" styleClass="stat-card" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+          <StackPane minWidth="58" prefWidth="58" maxWidth="58" minHeight="58" prefHeight="58" maxHeight="58" styleClass="stat-icon-wrap">
+            <SVGPath styleClass="stat-svg" content="M3 12V4h9l9 9-9 9-9-9z M8 8h.01"/>
+          </StackPane>
+          <VBox spacing="4">
+            <Label text="CATEGORIAS" styleClass="stat-label"/>
+            <Label fx:id="totalCategorias" text="—" styleClass="stat-value"/>
+          </VBox>
+        </HBox>
+      </HBox>
+      <StackPane fx:id="areaConteudo" VBox.vgrow="ALWAYS" styleClass="content-area">
+        <padding><Insets top="13" right="28" bottom="23" left="28"/></padding>
+      </StackPane>
+    </VBox>
+  </center>
+</BorderPane>

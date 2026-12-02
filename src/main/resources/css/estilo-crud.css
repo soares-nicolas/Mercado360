@@ -1,0 +1,197 @@
+/* MERCADO360 | Layout final das tres telas, JavaFX 21 | Sem bibliotecas extras */
+.root {
+  -fx-font-family: "Segoe UI", Arial;
+  -fx-font-size: 14px;
+  -fx-background-color: #FAF5EF;
+}
+.main-shell, .work-area { -fx-background-color: #FAF5EF; }
+
+/* Identidade visual, unica para as tres telas */
+.sidebar { -fx-background-color: linear-gradient(to bottom, #4A2414 0%, #35180E 65%, #472514 100%); }
+.sidebar-brand { -fx-padding: 0 0 17 0; }
+.sidebar-brand-title { -fx-text-fill: #FFFFFF; -fx-font-size: 28px; -fx-font-weight: bold; }
+.sidebar-brand-subtitle { -fx-text-fill: #F4DDCC; -fx-font-size: 12px; }
+.sidebar-separator { -fx-background-color: #85513B; }
+.nav-caption { -fx-padding: 19 12 7 12; -fx-text-fill: #E9D0C1; -fx-font-size: 12px; -fx-font-weight: bold; }
+.nav-button {
+  -fx-background-color: transparent;
+  -fx-background-radius: 12;
+  -fx-text-fill: #FFF2E9;
+  -fx-alignment: CENTER_LEFT;
+  -fx-content-display: LEFT;
+  -fx-graphic-text-gap: 15;
+  -fx-padding: 16 18;
+  -fx-min-height: 52;
+  -fx-font-size: 14px;
+  -fx-font-weight: bold;
+  -fx-cursor: hand;
+}
+.nav-button:hover { -fx-background-color: #69402B; }
+.nav-button.nav-active {
+  -fx-background-color: linear-gradient(to right, #F58A03, #E56C00);
+  -fx-text-fill: white;
+  -fx-effect: dropshadow(gaussian, rgba(37,12,3,0.25), 10, 0.12, 0, 3);
+}
+.nav-icon {
+  -fx-fill: transparent;
+  -fx-stroke: #FCEADD;
+  -fx-stroke-width: 2.25;
+  -fx-stroke-line-cap: ROUND;
+  -fx-stroke-line-join: ROUND;
+  -fx-scale-x: 0.9;
+  -fx-scale-y: 0.9;
+}
+.nav-button.nav-active .nav-icon { -fx-stroke: #FFFFFF; }
+
+/* Faixa superior e foto do mercado */
+.hero { -fx-background-color: linear-gradient(to right, #522714, #67331C); }
+.hero-accent { -fx-background-color: #FF940B; -fx-background-radius: 5; }
+.hero-title { -fx-text-fill: #FF9824; -fx-font-size: 42px; -fx-font-weight: bold; }
+.hero-subtitle { -fx-text-fill: #FBE7DC; -fx-font-size: 14px; }
+.hero-photo-wrap { -fx-background-color: #E58A15; }
+.hero-photo-wedge { -fx-fill: #67331C; }
+.hero-photo-chevron { -fx-fill: #F68D0B; }
+
+/* Tres indicadores da base real (sem menor preco) */
+.statistics-row { -fx-background-color: transparent; }
+.stat-card {
+  -fx-background-color: #FFFFFF;
+  -fx-background-radius: 18;
+  -fx-border-color: #EDE0D5;
+  -fx-border-radius: 18;
+  -fx-padding: 15 20;
+  -fx-effect: dropshadow(gaussian, rgba(75,41,26,0.10), 15, 0.07, 0, 4);
+}
+.stat-icon-wrap { -fx-background-color: #FFF0DF; -fx-background-radius: 13; }
+.stat-svg {
+  -fx-fill: transparent;
+  -fx-stroke: #D66C06;
+  -fx-stroke-width: 2.4;
+  -fx-stroke-line-cap: ROUND;
+  -fx-stroke-line-join: ROUND;
+}
+.stat-label { -fx-text-fill: #4B291B; -fx-font-size: 13px; -fx-font-weight: bold; }
+.stat-value { -fx-text-fill: #362014; -fx-font-size: 30px; -fx-font-weight: bold; }
+.content-area { -fx-background-color: transparent; }
+.page-view { -fx-background-color: transparent; }
+.page-top-heading { -fx-padding: 2 0 12 0; }
+.heading-accent { -fx-background-color: #FF8E00; -fx-background-radius: 4; }
+.page-heading { -fx-text-fill: #402213; -fx-font-size: 30px; -fx-font-weight: bold; }
+.page-description { -fx-text-fill: #8A7062; -fx-font-size: 14px; }
+.section-heading { -fx-text-fill: #412214; -fx-font-weight: bold; -fx-font-size: 22px; }
+.section-heading-row { -fx-padding: 9 2 0 2; }
+
+/* Campos e acoes */
+.text-field, .combo-box {
+  -fx-background-color: #FFFFFF;
+  -fx-border-color: #DECBBB;
+  -fx-border-width: 1;
+  -fx-border-radius: 10;
+  -fx-background-radius: 10;
+  -fx-pref-height: 49;
+  -fx-text-fill: #4B2D1C;
+  -fx-font-size: 14px;
+  -fx-prompt-text-fill: #A59183;
+}
+.text-field { -fx-padding: 10 14; }
+.text-field:focused, .combo-box:focused { -fx-border-color: #EE8D16; -fx-border-width: 1.5; }
+.combo-box .list-cell { -fx-text-fill: #4A2A1C; }
+.combo-box .arrow-button { -fx-background-color: transparent; }
+.combo-box .arrow { -fx-background-color: #785643; }
+.button { -fx-cursor: hand; -fx-font-weight: bold; }
+.primary-action {
+  -fx-background-color: linear-gradient(to bottom, #FF9A0C, #ED7800);
+  -fx-text-fill: #FFFFFF;
+  -fx-background-radius: 11;
+  -fx-padding: 12 23;
+  -fx-font-size: 14px;
+  -fx-min-height: 48;
+  -fx-effect: dropshadow(gaussian, rgba(180,86,0,0.17), 10, 0.08, 0, 3);
+}
+.primary-action:hover { -fx-background-color: #D66C00; }
+.secondary-action {
+  -fx-background-color: #F7EEE7;
+  -fx-text-fill: #5F3D2C;
+  -fx-background-radius: 10;
+  -fx-border-color: #E1CEBF;
+  -fx-border-radius: 10;
+  -fx-padding: 12 20;
+  -fx-font-size: 13px;
+  -fx-min-height: 48;
+}
+.secondary-action:hover { -fx-background-color: #EEDCCD; }
+.action-icon-white, .action-icon-dark {
+  -fx-fill: transparent;
+  -fx-stroke-width: 2.2;
+  -fx-stroke-line-cap: ROUND;
+  -fx-stroke-line-join: ROUND;
+  -fx-scale-x: 0.85; -fx-scale-y: 0.85;
+}
+.action-icon-white { -fx-stroke: #FFFFFF; }
+.action-icon-dark { -fx-stroke: #67432F; }
+.filter-card {
+  -fx-background-color: #FFFFFF;
+  -fx-background-radius: 15;
+  -fx-border-color: #E9D9CA;
+  -fx-border-radius: 15;
+  -fx-effect: dropshadow(gaussian, rgba(78,41,24,0.06), 10, 0.03, 0, 3);
+}
+
+/* Tabelas completas: sem espaco em branco a direita */
+.table-view {
+  -fx-background-color: #FFFFFF;
+  -fx-background-radius: 15;
+  -fx-border-color: #EADCCE;
+  -fx-border-radius: 15;
+  -fx-padding: 0;
+  -fx-table-cell-border-color: transparent;
+  -fx-effect: dropshadow(gaussian, rgba(73,38,19,0.08), 11, 0.08, 0, 3);
+}
+.table-view .column-header-background,
+.table-view .column-header,
+.table-view .filler {
+  -fx-background-color: linear-gradient(to right, #964B18, #703112);
+}
+.table-view .column-header { -fx-pref-height: 49; }
+.table-view .column-header .label { -fx-text-fill: #FFFFFF; -fx-font-size: 14px; -fx-font-weight: bold; }
+.table-view .column-header .arrow { -fx-background-color: #FFF3E8; }
+.table-row-cell { -fx-cell-size: 49; -fx-background-color: #FFFFFF; -fx-border-color: transparent transparent #F2E9E0 transparent; }
+.table-row-cell:odd { -fx-background-color: #FFF8F0; }
+.table-row-cell:hover { -fx-background-color: #FFEFD9; }
+.table-row-cell:selected { -fx-background-color: #FFE1BB; }
+.table-row-cell:selected .text { -fx-fill: #342012; }
+.table-cell { -fx-padding: 7 14; -fx-text-fill: #412A1E; -fx-alignment: CENTER_LEFT; -fx-font-size: 13px; }
+.small-edit, .small-delete { -fx-font-size: 12px; -fx-min-width: 86; -fx-min-height: 34; -fx-background-radius: 8; -fx-padding: 7 12; }
+.small-edit { -fx-background-color: linear-gradient(to bottom, #FFC129, #FFAA08); -fx-text-fill: #2C1D0B; }
+.small-edit:hover { -fx-background-color: #E8A400; }
+.small-delete { -fx-background-color: linear-gradient(to bottom, #E44B44, #CE2D2B); -fx-text-fill: white; }
+.small-delete:hover { -fx-background-color: #B92421; }
+.small-icon { -fx-fill: transparent; -fx-stroke-width: 1.8; -fx-stroke-line-cap: ROUND; -fx-stroke-line-join: ROUND; -fx-scale-x: 0.73; -fx-scale-y: 0.73; }
+.small-icon-edit { -fx-stroke: #291709; }
+.small-icon-delete { -fx-stroke: #FFFFFF; }
+.status-row { -fx-padding: 3 2 2 2; }
+.status-label { -fx-text-fill: #31774A; -fx-font-size: 13px; -fx-font-weight: bold; }
+.status-dot { -fx-text-fill: #27934B; -fx-font-size: 16px; }
+
+/* Cadastro: conteudo rolavel com botoes SEMPRE visiveis */
+.form-card {
+  -fx-background-color: #FFFFFF;
+  -fx-background-radius: 18;
+  -fx-border-color: #E8D7C8;
+  -fx-border-radius: 18;
+  -fx-effect: dropshadow(gaussian, rgba(77,42,25,0.08), 15, 0.05, 0, 3);
+}
+.form-icon-box { -fx-background-color: #FFF0DE; -fx-background-radius: 13; }
+.form-icon-svg { -fx-fill: transparent; -fx-stroke: #D97106; -fx-stroke-width: 1.8; -fx-stroke-line-cap: ROUND; -fx-stroke-line-join: ROUND; }
+.form-card-heading { -fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #412316; }
+.form-card-description { -fx-font-size: 13px; -fx-text-fill: #9C8475; }
+.form-mode-badge { -fx-text-fill: #69432F; -fx-background-color: #F7EEE4; -fx-background-radius: 25; -fx-padding: 9 16; -fx-font-size: 12px; -fx-font-weight: bold; }
+.form-divider { -fx-background-color: #EDDFD3; }
+.form-scroll, .form-scroll > .viewport, .form-scroll .scroll-pane { -fx-background: transparent; -fx-background-color: transparent; -fx-border-width: 0; }
+.form-scroll { -fx-padding: 0; -fx-border-width: 0; }
+.form-fields { -fx-background-color: #FFFFFF; }
+.field-label { -fx-font-size: 13px; -fx-text-fill: #52301E; -fx-font-weight: bold; }
+.form-input { -fx-pref-height: 52; }
+.form-actions { -fx-padding: 2 0 0 0; -fx-min-height: 54; }
+.form-hint { -fx-font-size: 12px; -fx-text-fill: #4A8460; }
+.form-validation { -fx-font-size: 12px; -fx-text-fill: #BB4032; -fx-font-weight: bold; }

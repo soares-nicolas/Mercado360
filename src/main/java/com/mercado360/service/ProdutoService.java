@@ -9,7 +9,11 @@ import com.mercado360.model.Produto;
 import com.mercado360.util.TextoUtil;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
+import java.text.Normalizer;
 import java.util.List;
+import java.util.Locale;
+import java.util.Objects;
+import java.util.Optional;
 
 /** Regras de negócio de Produto (CRUD com validação). */
 public class ProdutoService {
@@ -24,6 +28,7 @@ public class ProdutoService {
 
     public Produto cadastrar(Produto produto) throws Mercado360Exception {
         validar(produto);
+        impedirNomeDuplicado(produto);
         return produtoDao.inserir(produto);
     }
 
@@ -33,6 +38,7 @@ public class ProdutoService {
         }
         buscarPorId(produto.getId());
         validar(produto);
+        impedirNomeDuplicado(produto);
         produtoDao.atualizar(produto);
     }
 
@@ -56,6 +62,40 @@ public class ProdutoService {
 
     public List<Produto> listarTodos() throws Mercado360Exception {
         return produtoDao.listarTodos();
+    }
+
+    /**
+     * Procura um produto pelo nome completo, sem diferenciar acentos,
+     * maiúsculas/minúsculas ou espaços excedentes.
+     *
+     * @param idIgnorado registro em edição; null para um novo cadastro
+     */
+    public Optional<Produto> buscarProdutoComMesmoNome(String nome, Long idIgnorado)
+            throws Mercado360Exception {
+        String chave = chaveDoNome(nome);
+        if (chave.isEmpty()) return Optional.empty();
+        return produtoDao.listarTodos().stream()
+                .filter(p -> !Objects.equals(p.getId(), idIgnorado))
+                .filter(p -> chaveDoNome(p.getNome()).equals(chave))
+                .findFirst();
+    }
+
+    private void impedirNomeDuplicado(Produto produto) throws Mercado360Exception {
+        Optional<Produto> existente = buscarProdutoComMesmoNome(produto.getNome(), produto.getId());
+        if (existente.isPresent()) {
+            throw new ValidacaoException(
+                    "O produto '" + existente.get().getNome()
+                    + "' já está cadastrado. Utilize Gerenciar produtos > Editar "
+                    + "para atualizar o preço ou a banca.");
+        }
+    }
+
+    private static String chaveDoNome(String nome) {
+        if (nome == null) return "";
+        return Normalizer.normalize(nome.trim(), Normalizer.Form.NFD)
+                .replaceAll("\\p{M}+", "")
+                .replaceAll("\\s+", " ")
+                .toLowerCase(Locale.ROOT);
     }
 
     private void validar(Produto produto) throws Mercado360Exception {
