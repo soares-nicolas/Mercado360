@@ -1,6 +1,6 @@
-package com.mercado360.preview;
+package com.mercado360.app;
 
-import com.mercado360.controller.BuscaController;
+import com.mercado360.controller.LayoutController;
 import com.mercado360.dao.memory.BancaDaoMemoria;
 import com.mercado360.dao.memory.ProdutoDaoMemoria;
 import com.mercado360.model.Banca;
@@ -8,33 +8,28 @@ import com.mercado360.model.Produto;
 import com.mercado360.service.BancaService;
 import com.mercado360.service.BuscaService;
 import com.mercado360.service.ProdutoService;
-
 import java.math.BigDecimal;
 import java.util.Objects;
-
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 
-public class BuscaPreviewApp extends Application {
-
+/**
+ * Aplicação principal Mercado360 com Pesquisa, Cadastro e Gerenciamento.
+ * Os DAOs em memória são temporários até a integração ao PostgreSQL.
+ */
+public class Mercado360App extends Application {
     @Override
     public void start(Stage palco) throws Exception {
-
-        // Carrega a interface gráfica.
-        FXMLLoader carregador = new FXMLLoader(
-            Objects.requireNonNull(
-                getClass().getResource("/view/busca.fxml")
-            )
-        );
-
+        FXMLLoader carregador = new FXMLLoader(Objects.requireNonNull(
+            getClass().getResource("/view/layout-principal.fxml")));
         Parent raiz = carregador.load();
+        LayoutController controller = carregador.getController();
 
-        BuscaController controller = carregador.getController();
+        // Persistência temporária em memória: substituir por DAOs JDBC no momento da integração.
 
-        // DAOs temporários em memória.
         BancaDaoMemoria bancaDao = new BancaDaoMemoria();
         ProdutoDaoMemoria produtoDao = new ProdutoDaoMemoria();
 
@@ -49,7 +44,7 @@ public class BuscaPreviewApp extends Application {
             new BuscaService(produtoDao);
 
         // ------------------------------------
-        // CADASTRO DAS BANCAS DE DEMONSTRAÇÃO
+        // DADOS INICIAIS PARA TESTES LOCAIS
         // ------------------------------------
 
         Banca maria = bancaService.cadastrar(
@@ -185,18 +180,15 @@ public class BuscaPreviewApp extends Application {
                 new BigDecimal("7.90"), joao)
         );
 
-        // Conecta a busca com a interface.
-        controller.configurarServico(buscaService);
 
-        // Exibe o Mercado360.
-        Scene cena = new Scene(raiz);
-
-        palco.setTitle("Mercado360 - Busca de Produtos");
+        // O mesmo conjunto de dados é compartilhado pelas três telas.
+        controller.configurar(produtoService, buscaService, bancaDao);
+        Scene cena = new Scene(raiz, 1280, 780);
+        palco.setTitle("Mercado360 — Pesquisa, Cadastro e Gerenciamento");
+        palco.setMinWidth(1090);
+        palco.setMinHeight(700);
         palco.setScene(cena);
         palco.show();
     }
-
-    public static void main(String[] args) {
-        launch(args);
-    }
+    public static void main(String[] args) { launch(args); }
 }
