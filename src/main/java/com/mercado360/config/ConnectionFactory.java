@@ -7,7 +7,7 @@ import java.sql.SQLException;
 
 /** Centraliza conexões JDBC; nunca inclui senhas no código-fonte. */
 public final class ConnectionFactory {
-    private static final String DEFAULT_URL = "jdbc:postgresql://127.0.0.1:5432/mercado360";
+    private static final String DEFAULT_URL = "jdbc:postgresql://127.0.0.1:5432/mercado360_apresentacao";
     private static final String DEFAULT_USER = "postgres";
 
     private ConnectionFactory() { }
