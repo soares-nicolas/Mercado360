@@ -42,6 +42,17 @@ O sistema organiza suas responsabilidades em camadas: *JavaFX/FXML → Controlle
 
 O projeto também aplica encapsulamento, herança, classe abstrata (EntidadeBase), interfaces, polimorfismo, coleções e tratamento de exceções. O acesso ao banco é feito diretamente por JDBC, sem ORM.
 
+## Diagramas do projeto
+
+### Modelagem do banco de dados
+- [Modelo ER conceitual](database/mer_conceitual.drawio)
+- [Modelo ER lógico](database/der_logico.drawio)
+
+### Modelagem UML
+- [Diagrama de Casos de Uso](database/uml/uml_casos_de_uso.drawio)
+- [Diagrama de Classes](database/uml/uml_classes.drawio)
+- [Diagrama de Componentes](database/uml/uml_componentes.drawio)
+
 ## Banco de dados
 
 A modelagem possui duas entidades principais:
@@ -57,46 +68,50 @@ O arquivo [database/inicializacao_mercado360.sql](database/inicializacao_mercado
 
 *INNER JOIN — produtos e bancas*
 
-sql
+```sql
 SELECT p.nome AS produto, p.categoria, p.preco,
        b.nome AS banca, b.numero, b.setor
 FROM produto p
 INNER JOIN banca b ON p.banca_id = b.id
 ORDER BY p.nome;
+```
 
 
 *GROUP BY e COUNT — produtos por banca*
 
-sql
+```sql
 SELECT b.nome AS banca, COUNT(p.id) AS quantidade_produtos
 FROM banca b
 LEFT JOIN produto p ON p.banca_id = b.id
 GROUP BY b.id, b.nome
 ORDER BY quantidade_produtos DESC;
+```
 
 
 *GROUP BY, SUM e COUNT — estatísticas por categoria*
 
-sql
+```sql
 SELECT categoria,
        COUNT(*) AS quantidade_produtos,
        SUM(preco) AS soma_precos_cadastrados
 FROM produto
 GROUP BY categoria
 ORDER BY categoria;
+```
 
 
 ## Como baixar e executar o sistema
 
 ### 1. Pré-requisitos
 
-Instale *JDK 21, **Apache Maven* e *PostgreSQL*. O pgAdmin 4 é recomendado para criar e consultar o banco.
+Instale **JDK 21**, **Apache Maven** e **PostgreSQL**. O pgAdmin 4 é recomendado para criar e consultar o banco.
 
 Confira as versões no terminal:
 
-powershell
+```powershell
 java -version
 mvn -version
+```
 
 
 ### 2. Baixar o projeto
@@ -105,9 +120,10 @@ Acesse [Mercado360 no GitHub](https://github.com/soares-nicolas/Mercado360), sel
 
 Ou utilize o Git:
 
-powershell
+```powershell
 git clone https://github.com/soares-nicolas/Mercado360.git
 cd Mercado360
+```
 
 
 ### 3. Preparar o PostgreSQL
@@ -118,20 +134,22 @@ O script de inicialização deve ser executado *uma única vez, em um banco vazi
 
 Para verificar a carga inicial:
 
-sql
+```sql
 SELECT COUNT(*) AS total_bancas FROM banca;
 SELECT COUNT(*) AS total_produtos FROM produto;
+```
 
 
 ### 4. Configurar a conexão
 
 Abra um terminal *PowerShell na pasta do projeto*, onde está o arquivo pom.xml, e execute:
 
-powershell
+```powershell
 $env:DB_URL = "jdbc:postgresql://127.0.0.1:5432/mercado360_apresentacao"
 $env:DB_USER = "postgres"
 $senha = Read-Host "Senha do PostgreSQL" -AsSecureString
 $env:DB_PASSWORD = [System.Net.NetworkCredential]::new("", $senha).Password
+```
 
 
 Ajuste a porta, o nome do banco ou o usuário caso sua instalação do PostgreSQL utilize configurações diferentes. A senha não deve ser adicionada ao repositório.
@@ -140,26 +158,30 @@ Ajuste a porta, o nome do banco ou o usuário caso sua instalação do PostgreSQ
 
 Com o terminal configurado, execute:
 
-powershell
+```powershell
 mvn javafx:run
+```
 
 
 Se a instalação Maven não reconhecer o prefixo javafx, utilize a chamada explícita ao plugin:
 
-powershell
+```powershell
 mvn org.openjfx:javafx-maven-plugin:0.0.8:run "-Djavafx.mainClass=com.mercado360.app.Mercado360App"
+```
 
 
 Após fechar a aplicação, remova as variáveis de ambiente da sessão:
 
-powershell
+```powershell
 Remove-Item Env:DB_URL,Env:DB_USER,Env:DB_PASSWORD -ErrorAction SilentlyContinue
+```
 
 
 ### 6. Executar testes
 
-powershell
+```powershell
 mvn clean test
+```
 
 
 Na validação de 02/12/2026, os testes automatizados de serviços apresentaram *18 testes aprovados, sem falhas*. Também foram realizados testes manuais de cadastro, consulta, edição e exclusão de produtos, com confirmação dos registros no PostgreSQL.
