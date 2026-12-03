@@ -1,188 +1,60 @@
 package com.mercado360.app;
 
+import com.mercado360.config.ConnectionFactory;
 import com.mercado360.controller.LayoutController;
-import com.mercado360.dao.memory.BancaDaoMemoria;
-import com.mercado360.dao.memory.ProdutoDaoMemoria;
-import com.mercado360.model.Banca;
-import com.mercado360.model.Produto;
-import com.mercado360.service.BancaService;
+import com.mercado360.dao.BancaDao;
+import com.mercado360.dao.BancaDaoImpl;
+import com.mercado360.dao.ProdutoDao;
+import com.mercado360.dao.ProdutoDaoImpl;
+import com.mercado360.exception.PersistenciaException;
 import com.mercado360.service.BuscaService;
 import com.mercado360.service.ProdutoService;
-import java.math.BigDecimal;
+import java.sql.Connection;
+import java.sql.SQLException;
 import java.util.Objects;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.stage.Stage;
 
 /**
- * Aplicação principal Mercado360 com Pesquisa, Cadastro e Gerenciamento.
- * Os DAOs em memória são temporários até a integração ao PostgreSQL.
+ * Mercado360: todas as operações de Produto e Banca utilizam PostgreSQL via JDBC.
+ * Não recadastra dados demonstrativos a cada inicialização.
  */
 public class Mercado360App extends Application {
     @Override
     public void start(Stage palco) throws Exception {
+        // Teste de conexão somente leitura, antes de abrir a tela.
+        try (Connection conn = ConnectionFactory.getConnection()) {
+            if (!conn.isValid(5)) {
+                throw new SQLException("Conexão com PostgreSQL indisponível.");
+            }
+        } catch (PersistenciaException | SQLException e) {
+            Alert erro = new Alert(Alert.AlertType.ERROR);
+            erro.setTitle("Mercado360 — Banco de Dados");
+            erro.setHeaderText("Não foi possível conectar ao PostgreSQL");
+            erro.setContentText("Verifique o servidor e as variáveis DB_URL, DB_USER e DB_PASSWORD. "
+                + "A aplicação não foi iniciada com dados em memória.");
+            erro.showAndWait();
+            return;
+        }
+
         FXMLLoader carregador = new FXMLLoader(Objects.requireNonNull(
             getClass().getResource("/view/layout-principal.fxml")));
         Parent raiz = carregador.load();
         LayoutController controller = carregador.getController();
 
-        // Persistência temporária em memória: substituir por DAOs JDBC no momento da integração.
+        // Instâncias JDBC compartilhadas por todos os serviços e telas.
+        BancaDao bancaDao = new BancaDaoImpl();
+        ProdutoDao produtoDao = new ProdutoDaoImpl();
+        ProdutoService produtoService = new ProdutoService(produtoDao, bancaDao);
+        BuscaService buscaService = new BuscaService(produtoDao);
 
-        BancaDaoMemoria bancaDao = new BancaDaoMemoria();
-        ProdutoDaoMemoria produtoDao = new ProdutoDaoMemoria();
-
-        // Serviços desenvolvidos pela Pessoa 2.
-        BancaService bancaService =
-            new BancaService(bancaDao, produtoDao);
-
-        ProdutoService produtoService =
-            new ProdutoService(produtoDao, bancaDao);
-
-        BuscaService buscaService =
-            new BuscaService(produtoDao);
-
-        // ------------------------------------
-        // DADOS INICIAIS PARA TESTES LOCAIS
-        // ------------------------------------
-
-        Banca maria = bancaService.cadastrar(
-            new Banca("Dona Maria", "A-12", "Hortifruti")
-        );
-
-        Banca joao = bancaService.cadastrar(
-            new Banca("Seu João", "B-03", "Mercearia")
-        );
-
-        Banca carlos = bancaService.cadastrar(
-            new Banca("Seu Carlos", "C-05", "Açougue")
-        );
-
-        // ------------------------------------
-        // FRUTAS
-        // ------------------------------------
-
-        produtoService.cadastrar(
-            new Produto("Açaí", "Frutas",
-                new BigDecimal("15.00"), maria)
-        );
-
-        produtoService.cadastrar(
-            new Produto("Manga", "Frutas",
-                new BigDecimal("6.50"), maria)
-        );
-
-        produtoService.cadastrar(
-            new Produto("Banana", "Frutas",
-                new BigDecimal("5.00"), maria)
-        );
-
-        produtoService.cadastrar(
-            new Produto("Maçã", "Frutas",
-                new BigDecimal("9.90"), maria)
-        );
-
-        produtoService.cadastrar(
-            new Produto("Melancia", "Frutas",
-                new BigDecimal("18.00"), maria)
-        );
-
-        produtoService.cadastrar(
-            new Produto("Laranja", "Frutas",
-                new BigDecimal("4.50"), maria)
-        );
-
-        // ------------------------------------
-        // VERDURAS E LEGUMES
-        // ------------------------------------
-
-        produtoService.cadastrar(
-            new Produto("Tomate", "Verduras e Legumes",
-                new BigDecimal("7.50"), maria)
-        );
-
-        produtoService.cadastrar(
-            new Produto("Alface", "Verduras e Legumes",
-                new BigDecimal("3.00"), maria)
-        );
-
-        produtoService.cadastrar(
-            new Produto("Cenoura", "Verduras e Legumes",
-                new BigDecimal("5.50"), maria)
-        );
-
-        produtoService.cadastrar(
-            new Produto("Batata", "Verduras e Legumes",
-                new BigDecimal("6.00"), maria)
-        );
-
-        produtoService.cadastrar(
-            new Produto("Cebola", "Verduras e Legumes",
-                new BigDecimal("5.90"), maria)
-        );
-
-        // ------------------------------------
-        // CARNES
-        // ------------------------------------
-
-        produtoService.cadastrar(
-            new Produto("Carne bovina", "Carnes",
-                new BigDecimal("38.90"), carlos)
-        );
-
-        produtoService.cadastrar(
-            new Produto("Frango", "Carnes",
-                new BigDecimal("14.90"), carlos)
-        );
-
-        produtoService.cadastrar(
-            new Produto("Linguiça", "Carnes",
-                new BigDecimal("19.90"), carlos)
-        );
-
-        produtoService.cadastrar(
-            new Produto("Costela bovina", "Carnes",
-                new BigDecimal("29.90"), carlos)
-        );
-
-        // ------------------------------------
-        // MERCEARIA
-        // ------------------------------------
-
-        produtoService.cadastrar(
-            new Produto("Farinha", "Mercearia",
-                new BigDecimal("8.00"), joao)
-        );
-
-        produtoService.cadastrar(
-            new Produto("Arroz", "Mercearia",
-                new BigDecimal("25.90"), joao)
-        );
-
-        produtoService.cadastrar(
-            new Produto("Feijão", "Mercearia",
-                new BigDecimal("9.50"), joao)
-        );
-
-        produtoService.cadastrar(
-            new Produto("Açúcar", "Mercearia",
-                new BigDecimal("4.90"), joao)
-        );
-
-        produtoService.cadastrar(
-            new Produto("Café", "Mercearia",
-                new BigDecimal("18.90"), joao)
-        );
-
-        produtoService.cadastrar(
-            new Produto("Óleo", "Mercearia",
-                new BigDecimal("7.90"), joao)
-        );
-
-
-        // O mesmo conjunto de dados é compartilhado pelas três telas.
+        // Os dados vêm exclusivamente do PostgreSQL; não há inserção automática.
         controller.configurar(produtoService, buscaService, bancaDao);
+
         Scene cena = new Scene(raiz, 1280, 780);
         palco.setTitle("Mercado360 — Pesquisa, Cadastro e Gerenciamento");
         palco.setMinWidth(1090);
@@ -190,5 +62,8 @@ public class Mercado360App extends Application {
         palco.setScene(cena);
         palco.show();
     }
-    public static void main(String[] args) { launch(args); }
+
+    public static void main(String[] args) {
+        launch(args);
+    }
 }
