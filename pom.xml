@@ -47,6 +47,14 @@
                 <version>3.2.5</version>
             </plugin>
             <!-- Pessoa 3/4: adicionar javafx-maven-plugin com a mainClass -->
+                    <plugin>
+                <groupId>org.openjfx</groupId>
+                <artifactId>javafx-maven-plugin</artifactId>
+                <version>0.0.8</version>
+                <configuration>
+                    <mainClass>com.mercado360.app.Mercado360App</mainClass>
+                </configuration>
+            </plugin>
         </plugins>
     </build>
 </project>
