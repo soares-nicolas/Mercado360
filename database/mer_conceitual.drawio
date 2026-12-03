@@ -1,0 +1,85 @@
+<mxfile host="app.diagrams.net" agent="Mercado360 diagrams">
+  <diagram id="M360_Concept" name="ER Conceitual">
+    <mxGraphModel dx="1622" dy="864" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="780" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="ctitle" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;strokeColor=none;fillColor=none;fontColor=#12243b;fontStyle=1;fontSize=26;" value="MERCADO360  |  MODELO ENTIDADE-RELACIONAMENTO CONCEITUAL" vertex="1">
+          <mxGeometry height="46" width="1290" x="54" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="csub" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;strokeColor=none;fillColor=none;fontColor=#475569;fontSize=13;" value="Domínio: produtos e bancas do Mercado Central de Teresina • Notação conceitual (sem tipos SQL)" vertex="1">
+          <mxGeometry height="28" width="1220" x="54" y="82" as="geometry" />
+        </mxCell>
+        <mxCell id="banca" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=2;align=center;verticalAlign=middle;fontStyle=1;fontSize=24;fillColor=#dbeafe;strokeColor=#3b82f6;fontColor=#1d4e89;" value="BANCA" vertex="1">
+          <mxGeometry height="77" width="230" x="210" y="298" as="geometry" />
+        </mxCell>
+        <mxCell id="produto" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=2;align=center;verticalAlign=middle;fontStyle=1;fontSize=24;fillColor=#dcfce7;strokeColor=#2c9f6b;fontColor=#17604a;" value="PRODUTO" vertex="1">
+          <mxGeometry height="77" width="240" x="952" y="298" as="geometry" />
+        </mxCell>
+        <mxCell id="rel" parent="1" style="rhombus;whiteSpace=wrap;html=1;strokeWidth=2;align=center;verticalAlign=middle;fontStyle=1;fontSize=15;fillColor=#fef3c7;strokeColor=#ca8a04;fontColor=#854d0e;" value="COMERCIALIZA" vertex="1">
+          <mxGeometry height="79" width="178" x="619" y="297" as="geometry" />
+        </mxCell>
+        <mxCell id="br1" edge="1" parent="1" source="banca" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;orthogonalLoop=1;strokeWidth=2;strokeColor=#64748b;endArrow=none;startArrow=none;fontSize=14;fontColor=#334155;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="rel" value="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="br2" edge="1" parent="1" source="rel" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;orthogonalLoop=1;strokeWidth=2;strokeColor=#64748b;endArrow=none;startArrow=none;fontSize=14;fontColor=#334155;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="produto" value="N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="b_id" parent="1" style="ellipse;whiteSpace=wrap;html=1;strokeWidth=1.5;align=center;verticalAlign=middle;fontColor=#20304a;fontSize=16;fillColor=#eff6ff;strokeColor=#60a5fa;" value="id_banca (identificador)" vertex="1">
+          <mxGeometry height="56" width="205" x="175" y="161" as="geometry" />
+        </mxCell>
+        <mxCell id="b_id_e" edge="1" parent="1" source="b_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;orthogonalLoop=1;strokeWidth=2;strokeColor=#64748b;endArrow=none;startArrow=none;fontSize=14;fontColor=#334155;strokeWidth=1.4;strokeColor=#94a3b8;exitX=0.5;exitY=1;entryX=0.35;entryY=0;" target="banca" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="b_nome" parent="1" style="ellipse;whiteSpace=wrap;html=1;strokeWidth=1.5;align=center;verticalAlign=middle;fontColor=#20304a;fontSize=16;fillColor=#eff6ff;strokeColor=#60a5fa;" value="nome" vertex="1">
+          <mxGeometry height="52" width="132" x="40" y="284" as="geometry" />
+        </mxCell>
+        <mxCell id="b_nome_e" edge="1" parent="1" source="b_nome" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;orthogonalLoop=1;strokeWidth=2;strokeColor=#64748b;endArrow=none;startArrow=none;fontSize=14;fontColor=#334155;strokeWidth=1.4;strokeColor=#94a3b8;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="banca" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="b_numero" parent="1" style="ellipse;whiteSpace=wrap;html=1;strokeWidth=1.5;align=center;verticalAlign=middle;fontColor=#20304a;fontSize=16;fillColor=#eff6ff;strokeColor=#60a5fa;" value="número (único)" vertex="1">
+          <mxGeometry height="56" width="182" x="245" y="485" as="geometry" />
+        </mxCell>
+        <mxCell id="b_numero_e" edge="1" parent="1" source="b_numero" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;orthogonalLoop=1;strokeWidth=2;strokeColor=#64748b;endArrow=none;startArrow=none;fontSize=14;fontColor=#334155;strokeWidth=1.4;strokeColor=#94a3b8;exitX=0.5;exitY=0;entryX=0.52;entryY=1;" target="banca" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="b_setor" parent="1" style="ellipse;whiteSpace=wrap;html=1;strokeWidth=1.5;align=center;verticalAlign=middle;fontColor=#20304a;fontSize=16;fillColor=#eff6ff;strokeColor=#60a5fa;" value="setor" vertex="1">
+          <mxGeometry height="54" width="143" x="420" y="165" as="geometry" />
+        </mxCell>
+        <mxCell id="b_setor_e" edge="1" parent="1" source="b_setor" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;orthogonalLoop=1;strokeWidth=2;strokeColor=#64748b;endArrow=none;startArrow=none;fontSize=14;fontColor=#334155;strokeWidth=1.4;strokeColor=#94a3b8;exitX=0.5;exitY=1;entryX=0.82;entryY=0;" target="banca" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p_id" parent="1" style="ellipse;whiteSpace=wrap;html=1;strokeWidth=1.5;align=center;verticalAlign=middle;fontColor=#20304a;fontSize=16;fillColor=#f0fdf4;strokeColor=#4ade80;" value="id_produto (identificador)" vertex="1">
+          <mxGeometry height="56" width="220" x="1008" y="161" as="geometry" />
+        </mxCell>
+        <mxCell id="p_id_e" edge="1" parent="1" source="p_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;orthogonalLoop=1;strokeWidth=2;strokeColor=#64748b;endArrow=none;startArrow=none;fontSize=14;fontColor=#334155;strokeWidth=1.4;strokeColor=#94a3b8;exitX=0.5;exitY=1;entryX=0.38;entryY=0;" target="produto" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p_nome" parent="1" style="ellipse;whiteSpace=wrap;html=1;strokeWidth=1.5;align=center;verticalAlign=middle;fontColor=#20304a;fontSize=16;fillColor=#f0fdf4;strokeColor=#4ade80;" value="nome" vertex="1">
+          <mxGeometry height="53" width="129" x="1231" y="285" as="geometry" />
+        </mxCell>
+        <mxCell id="p_nome_e" edge="1" parent="1" source="p_nome" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;orthogonalLoop=1;strokeWidth=2;strokeColor=#64748b;endArrow=none;startArrow=none;fontSize=14;fontColor=#334155;strokeWidth=1.4;strokeColor=#94a3b8;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" target="produto" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p_categoria" parent="1" style="ellipse;whiteSpace=wrap;html=1;strokeWidth=1.5;align=center;verticalAlign=middle;fontColor=#20304a;fontSize=16;fillColor=#f0fdf4;strokeColor=#4ade80;" value="categoria" vertex="1">
+          <mxGeometry height="55" width="171" x="987" y="481" as="geometry" />
+        </mxCell>
+        <mxCell id="p_categoria_e" edge="1" parent="1" source="p_categoria" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;orthogonalLoop=1;strokeWidth=2;strokeColor=#64748b;endArrow=none;startArrow=none;fontSize=14;fontColor=#334155;strokeWidth=1.4;strokeColor=#94a3b8;exitX=0.5;exitY=0;entryX=0.6;entryY=1;" target="produto" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p_preco" parent="1" style="ellipse;whiteSpace=wrap;html=1;strokeWidth=1.5;align=center;verticalAlign=middle;fontColor=#20304a;fontSize=16;fillColor=#f0fdf4;strokeColor=#4ade80;" value="preço&amp;nbsp;" vertex="1">
+          <mxGeometry height="54" width="178" x="768" y="161" as="geometry" />
+        </mxCell>
+        <mxCell id="p_preco_e" edge="1" parent="1" source="p_preco" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;orthogonalLoop=1;strokeWidth=2;strokeColor=#64748b;endArrow=none;startArrow=none;fontSize=14;fontColor=#334155;strokeWidth=1.4;strokeColor=#94a3b8;exitX=0.5;exitY=1;entryX=0.13;entryY=0;" target="produto" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cnote" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#cbd5e1;fontColor=#334155;fontSize=16;align=center;verticalAlign=middle;" value="Cardinalidade: cada PRODUTO pertence a exatamente 1 BANCA; cada BANCA pode ter 0 a N PRODUTOS." vertex="1">
+          <mxGeometry height="47" width="1160" x="120" y="620" as="geometry" />
+        </mxCell>
+        <mxCell id="cfoot" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;strokeColor=none;fillColor=none;fontColor=#475569;fontSize=13;" value="Identificadores conceituais id_banca / id_produto correspondem à coluna id de cada tabela no PostgreSQL." vertex="1">
+          <mxGeometry height="29" width="1050" x="170" y="692" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
