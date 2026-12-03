@@ -1,0 +1,106 @@
+<mxfile host="app.diagrams.net" agent="Mercado360 - UML revisado" compressed="false">
+  <diagram id="page-1" name="Componentes">
+    <mxGraphModel dx="2602" dy="1386" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1680" pageHeight="1370" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="titlebar_1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#45281E;strokeColor=#45281E;strokeWidth=1.8;align=center;verticalAlign=middle;spacing=10;fontSize=16;fontColor=#263343;fontStyle=0;shadow=0;" value="" vertex="1">
+          <mxGeometry height="84" width="1636" x="22" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="accentline_2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E98A15;strokeColor=#E98A15;strokeWidth=1.8;align=center;verticalAlign=middle;spacing=10;fontSize=16;fontColor=#263343;fontStyle=0;shadow=0;" value="" vertex="1">
+          <mxGeometry height="5" width="1636" x="22" y="99" as="geometry" />
+        </mxCell>
+        <mxCell id="title_3" parent="1" style="text;html=1;whiteSpace=wrap;rounded=0;fillColor=none;strokeColor=none;align=left;verticalAlign=middle;spacing=0;fontSize=26;fontColor=#FFFFFF;fontStyle=1;" value="MERCADO360  |  DIAGRAMA UML DE COMPONENTES" vertex="1">
+          <mxGeometry height="40" width="1580" x="460" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="lane160_5" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEF5FF;strokeColor=#3477B4;strokeWidth=1.8;align=center;verticalAlign=middle;spacing=10;fontSize=16;fontColor=#263343;fontStyle=0;shadow=0;" value="" vertex="1">
+          <mxGeometry height="257" width="1610" x="35" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_label160_6" parent="1" style="text;html=1;whiteSpace=wrap;rounded=0;fillColor=none;strokeColor=none;align=left;verticalAlign=middle;spacing=0;fontSize=17;fontColor=#683B27;fontStyle=1;" value="CAMADA DE APRESENTAÇÃO  •  JavaFX / FXML" vertex="1">
+          <mxGeometry height="29" width="1000" x="55" y="168" as="geometry" />
+        </mxCell>
+        <mxCell id="lane454_7" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF4DA;strokeColor=#D49A2F;strokeWidth=1.8;align=center;verticalAlign=middle;spacing=10;fontSize=16;fontColor=#263343;fontStyle=0;shadow=0;" value="" vertex="1">
+          <mxGeometry height="305" width="1610" x="35" y="454" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_label454_8" parent="1" style="text;html=1;whiteSpace=wrap;rounded=0;fillColor=none;strokeColor=none;align=left;verticalAlign=middle;spacing=0;fontSize=17;fontColor=#683B27;fontStyle=1;" value="CAMADA DE NEGÓCIO  •  sem imports JavaFX" vertex="1">
+          <mxGeometry height="29" width="1000" x="55" y="462" as="geometry" />
+        </mxCell>
+        <mxCell id="lane800_9" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ECF9F0;strokeColor=#32926A;strokeWidth=1.8;align=center;verticalAlign=middle;spacing=10;fontSize=16;fontColor=#263343;fontStyle=0;shadow=0;" value="" vertex="1">
+          <mxGeometry height="370" width="1610" x="35" y="800" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_label800_10" parent="1" style="text;html=1;whiteSpace=wrap;rounded=0;fillColor=none;strokeColor=none;align=left;verticalAlign=middle;spacing=0;fontSize=17;fontColor=#683B27;fontStyle=1;" value="PERSISTÊNCIA  •  contratos DAO e JDBC" vertex="1">
+          <mxGeometry height="29" width="1000" x="55" y="808" as="geometry" />
+        </mxCell>
+        <mxCell id="app_11" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#3477B4;strokeWidth=1.8;align=center;verticalAlign=middle;spacing=10;fontSize=15;fontColor=#263343;fontStyle=1;shadow=0;" value="«component» Mercado360App&lt;br&gt;Inicialização e injeção de dependências" vertex="1">
+          <mxGeometry height="107" width="356" x="75" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="ctrl_12" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#3477B4;strokeWidth=1.8;align=center;verticalAlign=middle;spacing=10;fontSize=15;fontColor=#263343;fontStyle=1;shadow=0;" value="«component» Controllers JavaFX&lt;br&gt;LayoutController · BuscaController&lt;br&gt;CadastroProdutoController · GerenciarProdutosController" vertex="1">
+          <mxGeometry height="127" width="485" x="564" y="235" as="geometry" />
+        </mxCell>
+        <mxCell id="fxml_13" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#3477B4;strokeWidth=1.8;align=center;verticalAlign=middle;spacing=10;fontSize=15;fontColor=#263343;fontStyle=1;shadow=0;" value="«component» FXML + CSS&lt;br&gt;layout, pesquisa, cadastro e gerência de produto" vertex="1">
+          <mxGeometry height="107" width="432" x="1160" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_app_controllers_14" edge="1" parent="1" source="app_11" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;endSize=10;strokeColor=#32926A;strokeWidth=1.7;fontColor=#263343;fontSize=13;labelBackgroundColor=#FFFDF9;edgeStyle=none;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="ctrl_12" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_load_fxml_15" edge="1" parent="1" source="ctrl_12" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;strokeColor=#64748B;strokeWidth=1.7;fontColor=#263343;fontSize=13;labelBackgroundColor=#FFFDF9;edgeStyle=none;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="fxml_13" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="busca_16" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D49A2F;strokeWidth=1.8;align=center;verticalAlign=middle;spacing=10;fontSize=16;fontColor=#263343;fontStyle=1;shadow=0;" value="«component» BuscaService&lt;br&gt;Pesquisa, filtros e ordenação" vertex="1">
+          <mxGeometry height="110" width="345" x="91" y="532" as="geometry" />
+        </mxCell>
+        <mxCell id="prodserv_17" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D49A2F;strokeWidth=1.8;align=center;verticalAlign=middle;spacing=10;fontSize=16;fontColor=#263343;fontStyle=1;shadow=0;" value="«component» ProdutoService&lt;br&gt;CRUD e validações de Produto" vertex="1">
+          <mxGeometry height="110" width="355" x="637" y="532" as="geometry" />
+        </mxCell>
+        <mxCell id="bancaserv_18" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D49A2F;strokeWidth=1.8;align=center;verticalAlign=middle;spacing=10;fontSize=16;fontColor=#263343;fontStyle=1;shadow=0;dashed=1;dashPattern=6 5;" value="«component» BancaService&lt;br&gt;CRUD na camada de negócio" vertex="1">
+          <mxGeometry height="110" width="355" x="1205" y="532" as="geometry" />
+        </mxCell>
+        <mxCell id="strategy_19" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3EEFF;strokeColor=#8567B7;strokeWidth=1.8;align=center;verticalAlign=middle;spacing=10;fontSize=14;fontColor=#263343;fontStyle=1;shadow=0;" value="«component» Strategy + Factory&lt;br&gt;Ordenação de produtos" vertex="1">
+          <mxGeometry height="50" width="335" x="95" y="680" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_cont_busca_20" edge="1" parent="1" source="ctrl_12" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;endSize=10;strokeColor=#32926A;strokeWidth=1.7;fontColor=#263343;fontSize=13;labelBackgroundColor=#FFFDF9;exitX=0.3;exitY=1;entryX=0.5;entryY=0;" target="busca_16" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_cont_produtos_21" edge="1" parent="1" source="ctrl_12" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;endSize=10;strokeColor=#32926A;strokeWidth=1.7;fontColor=#263343;fontSize=13;labelBackgroundColor=#FFFDF9;exitX=0.72;exitY=1;entryX=0.5;entryY=0;" target="prodserv_17" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_strategy_22" edge="1" parent="1" source="busca_16" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;strokeColor=#64748B;strokeWidth=1.7;fontColor=#263343;fontSize=13;labelBackgroundColor=#FFFDF9;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="strategy_19" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pdao_24" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#32926A;strokeWidth=1.8;align=center;verticalAlign=middle;spacing=10;fontSize=16;fontColor=#263343;fontStyle=1;shadow=0;" value="«component» ProdutoDao / ProdutoDaoImpl&lt;br&gt;CRUD + busca por nome&lt;br&gt;JDBC e INNER JOIN com banca" vertex="1">
+          <mxGeometry height="128" width="470" x="100" y="887" as="geometry" />
+        </mxCell>
+        <mxCell id="bdao_25" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#32926A;strokeWidth=1.8;align=center;verticalAlign=middle;spacing=10;fontSize=16;fontColor=#263343;fontStyle=1;shadow=0;" value="«component» BancaDao / BancaDaoImpl&lt;br&gt;CRUD de banca&lt;br&gt;JDBC / PostgreSQL" vertex="1">
+          <mxGeometry height="128" width="470" x="1102" y="887" as="geometry" />
+        </mxCell>
+        <mxCell id="connfact_26" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#32926A;strokeWidth=1.8;align=center;verticalAlign=middle;spacing=10;fontSize=15;fontColor=#263343;fontStyle=1;shadow=0;" value="«component» ConnectionFactory&lt;br&gt;DriverManager.getConnection(...)&lt;br&gt;DB_URL, DB_USER e DB_PASSWORD" vertex="1">
+          <mxGeometry height="110" width="384" x="648" y="989" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_busca_produtoDAO_27" edge="1" parent="1" source="busca_16" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;endSize=10;strokeColor=#32926A;strokeWidth=1.7;fontColor=#263343;fontSize=13;labelBackgroundColor=#FFFDF9;exitX=0.35;exitY=1;entryX=0.35;entryY=0;" target="pdao_24" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_produto_produtoDAO_28" edge="1" parent="1" source="prodserv_17" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;strokeColor=#64748B;strokeWidth=1.7;fontColor=#263343;fontSize=13;labelBackgroundColor=#FFFDF9;exitX=0.28;exitY=1;entryX=0.85;entryY=0;" target="pdao_24" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_produto_bancaDAO_29" edge="1" parent="1" source="prodserv_17" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;strokeColor=#64748B;strokeWidth=1.7;fontColor=#263343;fontSize=13;labelBackgroundColor=#FFFDF9;exitX=0.72;exitY=1;entryX=0.18;entryY=0;" target="bdao_25" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_banca_bancaDAO_30" edge="1" parent="1" source="bancaserv_18" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;strokeColor=#64748B;strokeWidth=1.7;fontColor=#263343;fontSize=13;labelBackgroundColor=#FFFDF9;exitX=0.6;exitY=1;entryX=0.7;entryY=0;" target="bdao_25" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_prod_cf_31" edge="1" parent="1" source="pdao_24" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;strokeColor=#64748B;strokeWidth=1.7;fontColor=#263343;fontSize=13;labelBackgroundColor=#FFFDF9;edgeStyle=none;exitX=1;exitY=0.7;entryX=0;entryY=0.4;" target="connfact_26" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_banca_cf_32" edge="1" parent="1" source="bdao_25" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;strokeColor=#64748B;strokeWidth=1.7;fontColor=#263343;fontSize=13;labelBackgroundColor=#FFFDF9;edgeStyle=none;exitX=0;exitY=0.7;entryX=1;entryY=0.4;" target="connfact_26" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="postgres_33" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3EEFF;strokeColor=#8567B7;strokeWidth=1.8;align=center;verticalAlign=middle;spacing=10;fontSize=17;fontColor=#263343;fontStyle=1;shadow=0;" value="«database» PostgreSQL&lt;br&gt;Tabelas: banca (PK id) e produto (FK banca_id)" vertex="1">
+          <mxGeometry height="83" width="500" x="588" y="1214" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_cf_db_34" edge="1" parent="1" source="connfact_26" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;endSize=10;strokeColor=#32926A;strokeWidth=1.7;fontColor=#263343;fontSize=13;labelBackgroundColor=#FFFDF9;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="postgres_33" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
