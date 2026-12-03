@@ -1,0 +1,76 @@
+<mxfile host="app.diagrams.net" agent="Mercado360 - UML revisado" compressed="false">
+  <diagram id="page-1" name="Casos de Uso">
+    <mxGraphModel dx="1929" dy="1028" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1560" pageHeight="980" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="titlebar_1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#45281E;strokeColor=#45281E;strokeWidth=1.8;align=center;verticalAlign=middle;spacing=10;fontSize=16;fontColor=#263343;fontStyle=0;shadow=0;" value="" vertex="1">
+          <mxGeometry height="84" width="1516" x="22" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="accentline_2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E98A15;strokeColor=#E98A15;strokeWidth=1.8;align=center;verticalAlign=middle;spacing=10;fontSize=16;fontColor=#263343;fontStyle=0;shadow=0;" value="" vertex="1">
+          <mxGeometry height="5" width="1516" x="22" y="99" as="geometry" />
+        </mxCell>
+        <mxCell id="title_3" parent="1" style="text;html=1;whiteSpace=wrap;rounded=0;fillColor=none;strokeColor=none;align=left;verticalAlign=middle;spacing=0;fontSize=26;fontColor=#FFFFFF;fontStyle=1;" value="MERCADO360  |  DIAGRAMA UML DE CASOS DE USO" vertex="1">
+          <mxGeometry height="40" width="1460" x="430" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="system_5" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFDF9;strokeColor=#3477B4;strokeWidth=1.8;align=center;verticalAlign=middle;spacing=10;fontSize=16;fontColor=#263343;fontStyle=0;shadow=0;" value="" vertex="1">
+          <mxGeometry height="661" width="900" x="330" y="174" as="geometry" />
+        </mxCell>
+        <mxCell id="actor_7" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;fillColor=none;strokeColor=#683B27;strokeWidth=2.2;fontSize=18;fontColor=#263343;spacingTop=10;" value="Visitante" vertex="1">
+          <mxGeometry height="135" width="95" x="105" y="385" as="geometry" />
+        </mxCell>
+        <mxCell id="actor_8" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;fillColor=none;strokeColor=#683B27;strokeWidth=2.2;fontSize=18;fontColor=#263343;spacingTop=10;" value="Operador do&lt;br&gt;catálogo" vertex="1">
+          <mxGeometry height="135" width="95" x="1320" y="405" as="geometry" />
+        </mxCell>
+        <mxCell id="case_9" parent="1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#EEF5FF;strokeColor=#3477B4;strokeWidth=1.8;fontColor=#263343;fontSize=17;fontStyle=0;align=center;verticalAlign=middle;" value="Consultar produtos" vertex="1">
+          <mxGeometry height="67" width="335" x="410" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_visitante_Consultar_produtos_10" edge="1" parent="1" source="actor_7" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;startArrow=none;strokeColor=#3477B4;strokeWidth=1.7;fontColor=#263343;fontSize=13;labelBackgroundColor=#FFFDF9;edgeStyle=none;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="case_9" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="case_11" parent="1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#EEF5FF;strokeColor=#3477B4;strokeWidth=1.8;fontColor=#263343;fontSize=17;fontStyle=0;align=center;verticalAlign=middle;" value="Pesquisar por nome" vertex="1">
+          <mxGeometry height="67" width="335" x="410" y="335" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_visitante_Pesquisar_por_nome_12" edge="1" parent="1" source="actor_7" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;startArrow=none;strokeColor=#3477B4;strokeWidth=1.7;fontColor=#263343;fontSize=13;labelBackgroundColor=#FFFDF9;edgeStyle=none;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="case_11" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="case_13" parent="1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#EEF5FF;strokeColor=#3477B4;strokeWidth=1.8;fontColor=#263343;fontSize=17;fontStyle=0;align=center;verticalAlign=middle;" value="Filtrar por categoria" vertex="1">
+          <mxGeometry height="67" width="335" x="410" y="430" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_visitante_Filtrar_por_categoria_14" edge="1" parent="1" source="actor_7" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;startArrow=none;strokeColor=#3477B4;strokeWidth=1.7;fontColor=#263343;fontSize=13;labelBackgroundColor=#FFFDF9;edgeStyle=none;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="case_13" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="case_15" parent="1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#EEF5FF;strokeColor=#3477B4;strokeWidth=1.8;fontColor=#263343;fontSize=17;fontStyle=0;align=center;verticalAlign=middle;" value="Ver preço, banca e localização" vertex="1">
+          <mxGeometry height="67" width="335" x="410" y="525" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_visitante_Ver_preço,_banca_e_localização_16" edge="1" parent="1" source="actor_7" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;startArrow=none;strokeColor=#3477B4;strokeWidth=1.7;fontColor=#263343;fontSize=13;labelBackgroundColor=#FFFDF9;edgeStyle=none;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="case_15" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="case_17" parent="1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#EEF5FF;strokeColor=#3477B4;strokeWidth=1.8;fontColor=#263343;fontSize=17;fontStyle=0;align=center;verticalAlign=middle;" value="Visualizar indicadores" vertex="1">
+          <mxGeometry height="67" width="335" x="410" y="620" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_visitante_Visualizar_indicadores_18" edge="1" parent="1" source="actor_7" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;startArrow=none;strokeColor=#3477B4;strokeWidth=1.7;fontColor=#263343;fontSize=13;labelBackgroundColor=#FFFDF9;edgeStyle=none;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="case_17" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="case_19" parent="1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#ECF9F0;strokeColor=#32926A;strokeWidth=1.8;fontColor=#263343;fontSize=17;fontStyle=0;align=center;verticalAlign=middle;" value="Cadastrar produto" vertex="1">
+          <mxGeometry height="67" width="333" x="817" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_operador_Cadastrar_produto_20" edge="1" parent="1" source="actor_8" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;startArrow=none;strokeColor=#3477B4;strokeWidth=1.7;fontColor=#263343;fontSize=13;labelBackgroundColor=#FFFDF9;edgeStyle=none;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" target="case_19" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="case_21" parent="1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#ECF9F0;strokeColor=#32926A;strokeWidth=1.8;fontColor=#263343;fontSize=17;fontStyle=0;align=center;verticalAlign=middle;" value="Editar produto" vertex="1">
+          <mxGeometry height="67" width="333" x="817" y="410" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_operador_Editar_produto_22" edge="1" parent="1" source="actor_8" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;startArrow=none;strokeColor=#3477B4;strokeWidth=1.7;fontColor=#263343;fontSize=13;labelBackgroundColor=#FFFDF9;edgeStyle=none;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" target="case_21" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="case_23" parent="1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#ECF9F0;strokeColor=#32926A;strokeWidth=1.8;fontColor=#263343;fontSize=17;fontStyle=0;align=center;verticalAlign=middle;" value="Excluir produto" vertex="1">
+          <mxGeometry height="67" width="333" x="817" y="530" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_operador_Excluir_produto_24" edge="1" parent="1" source="actor_8" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;startArrow=none;strokeColor=#3477B4;strokeWidth=1.7;fontColor=#263343;fontSize=13;labelBackgroundColor=#FFFDF9;edgeStyle=none;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" target="case_23" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
